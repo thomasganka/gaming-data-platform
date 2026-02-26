@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: gaming_raw
+    description: "Raw gaming data ingested via Sling from operational PostgreSQL"
+    tables:
+      - name: player_events
+        description: "Player activity events - logins, bets, deposits, withdrawals"
+      - name: transactions
+        description: "Financial transactions across all markets"
+      - name: market_configs
+        description: "Market configuration and regulatory settings"
+      - name: campaigns
+        description: "Marketing campaign definitions and metadata"
+
+  - name: processed
+    description: "Databricks-processed gaming data"
+    tables:
+      - name: player_activity_metrics
+        description: "Aggregated player activity metrics from Databricks Spark jobs"
+      - name: revenue_by_market
+        description: "Revenue calculations with currency conversion per market"
+      - name: campaign_attribution
+        description: "Multi-touch attribution model output"
+      - name: player_lifetime_value
+        description: "ML-predicted player lifetime value scores"

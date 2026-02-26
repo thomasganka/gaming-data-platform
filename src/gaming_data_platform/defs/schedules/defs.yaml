@@ -1,0 +1,15 @@
+# Raw data ingestion - every 15 minutes from operational DBs
+type: gaming_data_platform.components.scheduled_job_component.ScheduledJobComponent
+
+attributes:
+  job_name: "raw_data_ingestion"
+  cron_schedule: "*/15 * * * *"
+  asset_selection: "group:raw_ingestion"
+---
+# Campaign analytics refresh - every 2 hours for marketing team
+type: gaming_data_platform.components.scheduled_job_component.ScheduledJobComponent
+
+attributes:
+  job_name: "campaign_analytics_refresh"
+  cron_schedule: "0 */2 * * *"
+  asset_selection: "key:marts/campaign_analytics+"

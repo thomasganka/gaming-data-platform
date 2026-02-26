@@ -1,0 +1,110 @@
+version: 2
+
+models:
+  - name: stg_player_metrics
+    description: "Staged player activity metrics with engagement tiers"
+    config:
+      meta:
+        dagster:
+          automation_condition:
+            type: eager
+    columns:
+      - name: player_id
+        description: "Internal player identifier"
+        data_type: bigint
+      - name: player_external_id
+        description: "External-facing player identifier"
+        data_type: varchar
+      - name: market_id
+        description: "Market identifier for the player's jurisdiction"
+        data_type: int
+      - name: total_sessions
+        description: "Total gameplay sessions in the reporting window"
+        data_type: int
+      - name: avg_session_duration_min
+        description: "Average session length in minutes"
+        data_type: float
+      - name: engagement_score
+        description: "Composite engagement score (0-1)"
+        data_type: float
+      - name: churn_risk_score
+        description: "ML-predicted churn probability (0-1)"
+        data_type: float
+      - name: last_activity_at
+        description: "Timestamp of most recent player activity"
+        data_type: timestamp
+      - name: engagement_tier
+        description: "Player engagement classification: highly_engaged, active, casual, at_risk"
+        data_type: varchar
+
+  - name: stg_revenue
+    description: "Staged revenue data normalized per market with USD conversion"
+    config:
+      meta:
+        dagster:
+          automation_condition:
+            type: eager
+    columns:
+      - name: market_id
+        description: "Market identifier"
+        data_type: int
+      - name: market_code
+        description: "ISO market code (e.g. UK, DE, US-NJ)"
+        data_type: varchar
+      - name: local_currency
+        description: "Local currency ISO code"
+        data_type: varchar
+      - name: gross_gaming_revenue_usd
+        description: "Gross gaming revenue converted to USD"
+        data_type: decimal
+      - name: net_gaming_revenue_usd
+        description: "Net gaming revenue after tax deductions in USD"
+        data_type: decimal
+      - name: tax_deductions_usd
+        description: "Regulatory tax deductions in USD"
+        data_type: decimal
+      - name: total_transactions
+        description: "Count of all financial transactions"
+        data_type: bigint
+      - name: reporting_date
+        description: "Date of the revenue reporting period"
+        data_type: date
+
+  - name: stg_campaign_performance
+    description: "Staged campaign attribution with ROI calculations"
+    config:
+      meta:
+        dagster:
+          automation_condition:
+            type: eager
+    columns:
+      - name: campaign_id
+        description: "Campaign identifier"
+        data_type: int
+      - name: campaign_name
+        description: "Human-readable campaign name"
+        data_type: varchar
+      - name: campaign_type
+        description: "Campaign type: acquisition, retention, reactivation"
+        data_type: varchar
+      - name: market_code
+        description: "ISO market code targeted by the campaign"
+        data_type: varchar
+      - name: spend_usd
+        description: "Total campaign spend in USD"
+        data_type: decimal
+      - name: players_acquired
+        description: "Number of players acquired through the campaign"
+        data_type: int
+      - name: cost_per_acquisition
+        description: "Cost per acquired player in USD"
+        data_type: decimal
+      - name: attributed_revenue_usd
+        description: "Revenue attributed to the campaign in USD"
+        data_type: decimal
+      - name: return_on_ad_spend
+        description: "Revenue generated per dollar of campaign spend"
+        data_type: float
+      - name: attribution_date
+        description: "Date the attribution was calculated"
+        data_type: date

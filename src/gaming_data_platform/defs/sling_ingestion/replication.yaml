@@ -1,0 +1,50 @@
+source: GAMING_POSTGRES
+target: DATABRICKS
+
+defaults:
+  mode: incremental
+  primary_key: [id]
+  update_key: updated_at
+  object: "{target_schema}.{stream_table}"
+  target_options:
+    file_type: delta
+
+streams:
+  gaming_ops.player_events:
+    mode: incremental
+    primary_key: [event_id]
+    update_key: event_timestamp
+    object: "gaming_raw.player_events"
+    meta:
+      dagster:
+        group: raw_ingestion
+        description: "Player activity events - logins, bets, deposits, withdrawals across all markets"
+
+  gaming_ops.transactions:
+    mode: incremental
+    primary_key: [transaction_id]
+    update_key: created_at
+    object: "gaming_raw.transactions"
+    meta:
+      dagster:
+        group: raw_ingestion
+        description: "Financial transactions - deposits, withdrawals, wagers, payouts per market"
+
+  gaming_ops.market_configs:
+    mode: full-refresh
+    primary_key: [market_id]
+    object: "gaming_raw.market_configs"
+    meta:
+      dagster:
+        group: raw_ingestion
+        description: "Market configuration - regulatory settings, currency, tax rules per jurisdiction"
+
+  gaming_ops.campaigns:
+    mode: incremental
+    primary_key: [campaign_id]
+    update_key: updated_at
+    object: "gaming_raw.campaigns"
+    meta:
+      dagster:
+        group: raw_ingestion
+        description: "Marketing campaigns - promotions, bonuses, free spins across markets"

@@ -1,0 +1,132 @@
+version: 2
+
+models:
+  - name: cfo_daily_report
+    description: "Executive daily report - revenue, player health, and market performance"
+    config:
+      meta:
+        dagster:
+          group: executive_reporting
+          owners:
+            - team:finance-analytics
+          automation_condition:
+            type: on_cron
+            params:
+              cron_schedule: "0 5 * * *"
+    columns:
+      - name: report_date
+        description: "Report date"
+        data_type: date
+      - name: market_code
+        description: "ISO market code"
+        data_type: varchar
+      - name: gross_gaming_revenue_usd
+        description: "Gross gaming revenue in USD"
+        data_type: decimal
+      - name: net_gaming_revenue_usd
+        description: "Net gaming revenue after deductions in USD"
+        data_type: decimal
+      - name: tax_deductions_usd
+        description: "Regulatory tax deductions in USD"
+        data_type: decimal
+      - name: total_transactions
+        description: "Total transaction count"
+        data_type: bigint
+      - name: dominant_engagement_tier
+        description: "Most common engagement tier across players"
+        data_type: varchar
+      - name: revenue_per_transaction
+        description: "Average revenue per transaction in USD"
+        data_type: decimal
+      - name: market_health_status
+        description: "Market classification: high_performing, on_target, underperforming"
+        data_type: varchar
+
+  - name: campaign_analytics
+    description: "Campaign performance with ROI and player quality metrics"
+    config:
+      meta:
+        dagster:
+          group: marketing_analytics
+          owners:
+            - team:marketing-analytics
+    columns:
+      - name: campaign_id
+        description: "Campaign identifier"
+        data_type: int
+      - name: campaign_name
+        description: "Human-readable campaign name"
+        data_type: varchar
+      - name: campaign_type
+        description: "Campaign type: acquisition, retention, reactivation"
+        data_type: varchar
+      - name: market_code
+        description: "ISO market code targeted by the campaign"
+        data_type: varchar
+      - name: spend_usd
+        description: "Total campaign spend in USD"
+        data_type: decimal
+      - name: players_acquired
+        description: "Number of players acquired"
+        data_type: int
+      - name: cost_per_acquisition
+        description: "Cost per acquired player in USD"
+        data_type: decimal
+      - name: attributed_revenue_usd
+        description: "Revenue attributed to the campaign in USD"
+        data_type: decimal
+      - name: return_on_ad_spend
+        description: "Revenue per dollar of campaign spend"
+        data_type: float
+      - name: acquired_player_engagement
+        description: "Engagement tier of acquired players"
+        data_type: varchar
+      - name: avg_churn_risk
+        description: "Average churn risk score of acquired players"
+        data_type: float
+      - name: roi_category
+        description: "ROI tier: high_roi, moderate_roi, break_even, negative_roi"
+        data_type: varchar
+      - name: net_campaign_profit
+        description: "Revenue minus spend in USD"
+        data_type: decimal
+      - name: attribution_date
+        description: "Date the attribution was calculated"
+        data_type: date
+
+  - name: player_value_segmentation
+    description: "Player segmentation combining LTV predictions with behavioral data"
+    config:
+      meta:
+        dagster:
+          group: player_intelligence
+          owners:
+            - team:data-science
+    columns:
+      - name: player_id
+        description: "Internal player identifier"
+        data_type: bigint
+      - name: market_id
+        description: "Market identifier for the player's jurisdiction"
+        data_type: int
+      - name: engagement_tier
+        description: "Player engagement classification"
+        data_type: varchar
+      - name: avg_session_duration_min
+        description: "Average session length in minutes"
+        data_type: float
+      - name: churn_risk_score
+        description: "ML-predicted churn probability (0-1)"
+        data_type: float
+      - name: predicted_ltv_usd
+        description: "ML-predicted lifetime value in USD"
+        data_type: decimal
+      - name: value_segment
+        description: "Player value tier: vip_platinum, vip_gold, core, casual, low_value"
+        data_type: varchar
+      - name: retention_action
+        description: "Recommended action: urgent_retention, monitor, healthy"
+        data_type: varchar
+      - name: segmented_at
+        description: "Timestamp when segmentation was computed"
+        data_type: timestamp

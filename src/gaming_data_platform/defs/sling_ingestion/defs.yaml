@@ -1,0 +1,5 @@
+type: gaming_data_platform.defs.sling_ingestion.component.GamingSlingComponent
+
+attributes:
+  replications:
+    - path: replication.yaml

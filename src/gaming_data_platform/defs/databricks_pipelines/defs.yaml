@@ -1,0 +1,9 @@
+type: gaming_data_platform.defs.databricks_pipelines.component.DatabricksMarketPipelinesComponent
+
+attributes:
+  databricks_host: "https://gaming-analytics.cloud.databricks.com"
+  warehouse_id: "abc123def456"
+  demo_mode: true
+  automation_cron: "0 * * * *"
+  cascade_downstream: true
+  partition_start_date: "2025-01-01"

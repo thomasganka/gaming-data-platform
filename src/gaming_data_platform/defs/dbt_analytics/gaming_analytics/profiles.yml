@@ -1,0 +1,7 @@
+gaming_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "gaming_analytics.duckdb"
+      schema: main
